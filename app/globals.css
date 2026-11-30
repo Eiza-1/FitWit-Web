@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-ink: #080808;
+  --color-surface: #141414;
+  --color-raised: #1c1c1c;
+  --color-line: #292929;
+  --color-fg: #ffffff;
+  --color-fg-2: #b3b3b3;
+  --color-muted: #858585;
+  --color-control: #6b6b6b;
+  --color-error: #ff7a6e;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-nav: 56rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    color-scheme: dark;
+    scroll-padding-top: 5.5rem;
+    scrollbar-color: #4a4a4a #080808;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #fff;
+    color: #080808;
+  }
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  input,
+  textarea,
+  select {
+    caret-color: #fff;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5.5rem, 11vw, 10rem);
+}
+
+@utility display {
+  font-stretch: 118%;
+  font-weight: 760;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+@utility headline {
+  font-stretch: 112%;
+  font-weight: 640;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+}
+
+@utility headline-sm {
+  font-stretch: 110%;
+  font-weight: 620;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+@utility label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility lede {
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--color-fg-2);
+  max-width: 38rem;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* The angle of the F stem in the FITWIT mark: the site's only diagonal. */
+@utility slant-left {
+  @media (min-width: 64rem) {
+    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@layer components {
+  .menu-dialog {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: var(--color-ink);
+    color: var(--color-fg);
+  }
+  .menu-dialog[open] {
+    animation: menu-in 0.45s var(--ease-out);
+  }
+  .menu-dialog[open] li {
+    animation: menu-item 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq details[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+  .hero-photo {
+    animation: hero-settle 1.8s var(--ease-out);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes menu-item {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+html:has(dialog.menu-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @supports (animation-timeline: view()) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    @keyframes drift {
+      from {
+        transform: scale(1.12) translateY(-3%);
+      }
+      to {
+        transform: scale(1.12) translateY(3%);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
