@@ -58,6 +58,17 @@ export function Footer() {
       <div className="shell flex flex-col gap-2 border-t border-line py-8 text-sm text-fg-2 sm:flex-row sm:justify-between">
         <p>{site.attribution}</p>
         <p>{site.copyright}</p>
+        <p>
+          Synapses X{" "}
+          <a
+            href={site.builder.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 transition-colors hover:text-fg"
+          >
+            {site.builder.name}
+          </a>
+        </p>
       </div>
     </footer>
   );

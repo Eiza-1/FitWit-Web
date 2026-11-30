@@ -4,6 +4,7 @@ export const site = {
   company: "Synapses Technology",
   attribution: "A Synapses Technology product.",
   copyright: "© 2026 Synapses Technology. All rights reserved.",
+  builder: { name: "Eiza", url: "https://github.com/Eiza-1" },
   description:
     "FitWit is an intelligent fitness app in development for iOS and Android, bringing workouts, nutrition, coaching and progress into one experience.",
 } as const;

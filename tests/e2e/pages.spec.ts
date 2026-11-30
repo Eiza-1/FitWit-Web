@@ -78,6 +78,10 @@ test("no store links, and the correct attribution", async ({ page }) => {
     );
     await expect(page.getByText("A Synapses Technology product.")).toBeVisible();
     await expect(page.getByText("© 2026 Synapses Technology. All rights reserved.")).toBeVisible();
+    await expect(page.getByText("Synapses X Eiza", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("contentinfo").getByRole("link", { name: "Eiza", exact: true }),
+    ).toHaveAttribute("href", "https://github.com/Eiza-1");
   }
 });
 
