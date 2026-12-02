@@ -1,7 +1,10 @@
 import { MealDemo } from "@/components/product/meal-demo";
 import { StatusBadge } from "@/components/ui/status";
+import { mealsFor } from "@/content/meals";
+import { regional } from "@/content/regional";
+import type { Region } from "@/lib/region";
 
-export function NutritionSection() {
+export function NutritionSection({ region }: { region: Region }) {
   return (
     <section className="section-y" aria-labelledby="nutrition-title">
       <div className="shell">
@@ -15,15 +18,12 @@ export function NutritionSection() {
             <p className="text-xl font-semibold tracking-tight">
               Built for the meals you actually eat.
             </p>
-            <p className="lede mt-3">
-              Take a photo, get a suggestion, say yes or put it right. FitWit starts with Nigerian
-              and African kitchens, and it is made for everyone&apos;s table.
-            </p>
+            <p className="lede mt-3">{regional[region].nutritionIntro}</p>
             <StatusBadge status="planned" className="mt-5 text-fg-2" />
           </div>
         </div>
         <div className="mt-14 lg:mt-20">
-          <MealDemo />
+          <MealDemo meals={mealsFor(region)} />
         </div>
       </div>
     </section>

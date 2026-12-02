@@ -7,7 +7,8 @@ import type { Status } from "@/content/capabilities";
 import back from "@/public/images/barbell-back.jpg";
 import floor from "@/public/images/barbell-floor.jpg";
 import focus from "@/public/images/focus.jpg";
-import jollof from "@/public/images/food/jollof-rice.jpg";
+import { regional } from "@/content/regional";
+import type { Region } from "@/lib/region";
 import studio from "@/public/images/studio.jpg";
 
 type Pillar = {
@@ -40,9 +41,7 @@ const pillars: Pillar[] = [
     copy: "Understand what you eat with intelligent nutrition tracking designed around real meals.",
     href: "/nutrition",
     status: "in-development",
-    snippet: ["Jollof rice, 1 plate", "Confirm?"],
-    image: jollof,
-    alt: "Jollof rice heaped beside fried beef on a dark plate",
+    ...regional["west-africa"].fuel,
     span: "md:col-span-5",
     shape: "aspect-[4/3] md:aspect-auto md:h-[36rem]",
   },
@@ -84,7 +83,10 @@ const pillars: Pillar[] = [
   },
 ];
 
-export function Pillars() {
+export function Pillars({ region }: { region: Region }) {
+  const items = pillars.map((pillar) =>
+    pillar.name === "Fuel" ? { ...pillar, ...regional[region].fuel } : pillar,
+  );
   return (
     <section className="section-y border-t border-line" aria-labelledby="pillars-title">
       <div className="shell">
@@ -92,7 +94,7 @@ export function Pillars() {
           Five parts. One practice.
         </h2>
         <ul className="mt-14 grid gap-x-6 gap-y-16 md:mt-20 md:grid-cols-12">
-          {pillars.map((pillar) => (
+          {items.map((pillar) => (
             <li key={pillar.name} className={pillar.span}>
               <Link href={pillar.href} className="group block">
                 <div className="relative">

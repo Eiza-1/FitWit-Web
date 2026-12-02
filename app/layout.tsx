@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Pageviews } from "@/components/layout/pageviews";
 import { JsonLd } from "@/components/ui/json-ld";
+import { getRegion } from "@/lib/region";
 import { isIndexable, site, siteUrl } from "@/lib/site";
 import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";
@@ -40,7 +41,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const region = await getRegion();
   return (
     <html lang="en" className={mona.variable}>
       <body>
@@ -54,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1} className="pt-16 outline-none nav:pt-[4.5rem]">
           {children}
         </main>
-        <Footer />
+        <Footer region={region} />
         <Pageviews />
         <JsonLd data={siteGraph()} />
       </body>

@@ -51,7 +51,7 @@ const sections = [
   {
     heading: "Cookies and analytics",
     body: [
-      "This site sets no cookies of its own. Analytics are switched off. If they are approved later, they are designed to work without cookies or personal identifiers and to respect Global Privacy Control and Do Not Track.",
+      "This site sets one cookie of its own, fw-region, which remembers the site version you chose for a year. It is needed for the site to work and holds nothing else. Analytics are switched off. If they are approved later, they are designed to work without cookies or personal identifiers and to respect Global Privacy Control and Do Not Track.",
     ],
   },
 ];

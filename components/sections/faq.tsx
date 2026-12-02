@@ -1,9 +1,11 @@
 import { Plus } from "lucide-react";
 import { JsonLd } from "@/components/ui/json-ld";
-import { faq } from "@/content/faq";
+import { faqFor } from "@/content/faq";
+import type { Region } from "@/lib/region";
 import { faqGraph } from "@/lib/structured-data";
 
-export function FaqSection() {
+export function FaqSection({ region }: { region: Region }) {
+  const faq = faqFor(region);
   return (
     <section id="faq" className="section-y border-t border-line" aria-labelledby="faq-title">
       <div className="shell grid gap-14 lg:grid-cols-12">

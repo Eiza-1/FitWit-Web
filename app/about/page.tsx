@@ -1,3 +1,5 @@
+import { regional } from "@/content/regional";
+import { getRegion, type Region } from "@/lib/region";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Photo } from "@/components/ui/photo";
 import { pageMetadata } from "@/lib/metadata";
@@ -10,10 +12,10 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-const beliefs = [
+const beliefsFor = (region: Region): [string, string][] => [
   ["Accessibility", "A good tool should work on an ordinary phone, on an ordinary connection."],
   ["Personal improvement", "The measure is you, over time. Not a leaderboard of strangers."],
-  ["African-first innovation", "We begin with kitchens, gyms and networks that others add last."],
+  regional[region].aboutValue,
   ["Global ambition", "Starting somewhere specific is how you build something for everyone."],
   [
     "Responsible intelligence",
@@ -22,7 +24,8 @@ const beliefs = [
   ["Privacy", "A training record is personal. It should be treated that way by default."],
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const beliefs = beliefsFor(await getRegion());
   return (
     <>
       <section className="shell pt-20 pb-20 lg:pt-32 lg:pb-28">

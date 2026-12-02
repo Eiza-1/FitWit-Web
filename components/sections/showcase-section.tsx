@@ -6,8 +6,10 @@ import {
   WorkoutScreen,
 } from "@/components/product/screens";
 import { Showcase, type ShowcaseTab } from "@/components/product/showcase";
+import { regional } from "@/content/regional";
+import type { Region } from "@/lib/region";
 
-const tabs: ShowcaseTab[] = [
+const tabsFor = (region: Region): ShowcaseTab[] => [
   {
     id: "dashboard",
     label: "Dashboard",
@@ -33,7 +35,7 @@ const tabs: ShowcaseTab[] = [
     copy: "The intended flow offers a likely meal, then waits for you to confirm or correct it.",
     points: ["Suggests, never assumes", "Household portions", "Every entry editable"],
     status: "planned",
-    screen: <NutritionScreen />,
+    screen: <NutritionScreen meal={regional[region].screen} />,
   },
   {
     id: "coach",
@@ -55,14 +57,14 @@ const tabs: ShowcaseTab[] = [
   },
 ];
 
-export function ShowcaseSection() {
+export function ShowcaseSection({ region }: { region: Region }) {
   return (
     <section className="section-y bg-surface" aria-labelledby="showcase-title">
       <div className="shell">
         <h2 id="showcase-title" className="headline mb-12 lg:mb-16">
           Built around your day.
         </h2>
-        <Showcase tabs={tabs} />
+        <Showcase tabs={tabsFor(region)} />
       </div>
     </section>
   );

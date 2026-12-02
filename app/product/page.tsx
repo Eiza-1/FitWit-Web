@@ -1,3 +1,5 @@
+import { getRegion } from "@/lib/region";
+import { localiseCapabilities } from "@/content/regional";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CapabilityList } from "@/components/sections/capability-list";
@@ -22,7 +24,8 @@ const flow = [
 
 const statuses: Status[] = ["available", "in-development", "planned", "experimental"];
 
-export default function ProductPage() {
+export default async function ProductPage() {
+  const region = await getRegion();
   return (
     <>
       <section className="shell pt-20 pb-24 lg:pt-32 lg:pb-36">
@@ -84,7 +87,7 @@ export default function ProductPage() {
                 />
               </Link>
             </div>
-            <CapabilityList items={group.items} />
+            <CapabilityList items={localiseCapabilities(group.items, region)} />
           </section>
         ))}
       </div>

@@ -28,6 +28,58 @@ export const credits: Credit[] = [
   { subject: "Grilled chicken", ...supplied },
   { subject: "Rice and beans", ...supplied },
   {
+    subject: "Salmon rice bowl",
+    source: "https://unsplash.com/photos/cooked-food-on-black-ceramic-bowls-w0JzqJZYX_E",
+    ...unsplash,
+    author: "Eiliv Aceron",
+  },
+  {
+    subject: "Chicken salad",
+    source:
+      "https://unsplash.com/photos/flat-lay-photography-of-two-bowls-of-fruit-and-vegetable-salad-UaQCpG0frpI",
+    ...unsplash,
+    author: "Travis Yewell",
+  },
+  {
+    subject: "Grain bowl",
+    source: "https://unsplash.com/photos/bowl-filled-with-food-DAih2b5MFcA",
+    ...unsplash,
+    author: "Charlotte Karlsen",
+  },
+  {
+    subject: "Mac and cheese",
+    source:
+      "https://unsplash.com/photos/bake-mac-on-brown-ceramic-bowl-beside-fork-and-knife-RKJElwIyCQw",
+    ...unsplash,
+    author: "Jonathan Pielmayer",
+  },
+  {
+    subject: "Breakfast burrito",
+    source: "https://unsplash.com/photos/a-plate-of-food-bmXDqfPf4Vo",
+    ...unsplash,
+    author: "Mikey Frost",
+  },
+  {
+    subject: "Avocado toast",
+    source:
+      "https://unsplash.com/photos/rectangular-white-platter-of-sliced-food-and-eggs-HK4n3W95F2c",
+    ...unsplash,
+    author: "Wesual Click",
+  },
+  {
+    subject: "Yoghurt and granola",
+    source: "https://unsplash.com/photos/berry-and-nuts-in-clear-glass-bowl-efJu9SKIjLA",
+    ...unsplash,
+    author: "Dan Counsell",
+  },
+  {
+    subject: "Hero video",
+    author: "Kakhraman Nazarov",
+    source: "https://www.pexels.com/video/young-man-lifting-bar-in-deadlift-9778003/",
+    licence: "Pexels License",
+    licenceUrl: "https://www.pexels.com/license/",
+  },
+  {
     subject: "Pull-up",
     source: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5",
     ...unsplash,

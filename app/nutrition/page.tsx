@@ -6,9 +6,10 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Photo } from "@/components/ui/photo";
 import { WaitlistLink } from "@/components/ui/waitlist-link";
 import { roadmap } from "@/content/capabilities";
-import { meals } from "@/content/meals";
+import { mealsFor } from "@/content/meals";
+import { localiseCapabilities, regional } from "@/content/regional";
+import { getRegion } from "@/lib/region";
 import { pageMetadata } from "@/lib/metadata";
-import jollof from "@/public/images/food/jollof-rice.jpg";
 
 export const metadata = pageMetadata({
   title: "Nutrition",
@@ -30,7 +31,9 @@ const macros = [
   ["Fat", "Supports hormones and helps you absorb some vitamins."],
 ];
 
-export default function NutritionPage() {
+export default async function NutritionPage() {
+  const region = await getRegion();
+  const copy = regional[region];
   return (
     <>
       <PageHero
@@ -42,8 +45,8 @@ export default function NutritionPage() {
           </>
         }
         lede="Good nutrition tracking begins with the food on your plate, not a database of somebody else's."
-        image={jollof}
-        alt="Jollof rice heaped beside fried beef on a dark plate"
+        image={copy.nutritionHero.image}
+        alt={copy.nutritionHero.alt}
       >
         <WaitlistLink location="nutrition">Get Early Access</WaitlistLink>
       </PageHero>
@@ -69,7 +72,7 @@ export default function NutritionPage() {
           </div>
           <div className="flex flex-col items-center gap-6">
             <Phone label="confirming a suggested meal">
-              <NutritionScreen />
+              <NutritionScreen meal={copy.screen} />
             </Phone>
             <ConceptNote className="max-w-[18rem] text-center" />
           </div>
@@ -80,16 +83,12 @@ export default function NutritionPage() {
         <div className="shell">
           <div className="grid gap-8 lg:grid-cols-12">
             <h2 id="local-title" className="headline lg:col-span-7">
-              From our kitchens outward.
+              {copy.kitchensTitle}
             </h2>
-            <p className="lede self-end lg:col-span-5">
-              Regional food localisation is planned from the start, beginning with Nigerian and
-              other African dishes and growing from there. These are the kinds of meals it is being
-              designed around.
-            </p>
+            <p className="lede self-end lg:col-span-5">{copy.kitchensBody}</p>
           </div>
           <ul className="mt-14 columns-2 gap-4 lg:mt-20 lg:columns-4 lg:gap-6">
-            {meals.map((meal, index) => (
+            {mealsFor(region).map((meal, index) => (
               <li key={meal.id} className="mb-6 break-inside-avoid">
                 <Photo
                   src={meal.image}
@@ -133,7 +132,7 @@ export default function NutritionPage() {
         </div>
       </section>
 
-      <WhereItStands items={roadmap[1].items} />
+      <WhereItStands items={localiseCapabilities(roadmap[1].items, region)} />
       <FinalCta location="nutrition" />
     </>
   );

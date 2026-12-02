@@ -1,3 +1,5 @@
+import type { Region } from "@/lib/region";
+
 export const faq = [
   {
     q: "What is FitWit?",
@@ -44,3 +46,18 @@ export const faq = [
     a: "The product is being designed to be private by default: records belong to you, sharing is a choice you make, and processing happens on your device where practical. This website only collects what you type into the waitlist and contact forms.",
   },
 ] as const;
+
+const globalAnswers: Record<string, { q: string; a: string }> = {
+  "Will FitWit be available in my country?": {
+    q: "Will FitWit be available in my country?",
+    a: "Launch countries have not been confirmed. FitWit is intended for people everywhere. Telling us your country on the waitlist helps us plan.",
+  },
+  "Will FitWit support Nigerian meals?": {
+    q: "Will FitWit support the food I eat?",
+    a: "That is the plan. Everyday meals and local dishes, with portions in familiar units, are central to how nutrition in FitWit is being designed. Coverage will grow over time and has not been finalised.",
+  },
+};
+
+export function faqFor(region: Region): readonly { q: string; a: string }[] {
+  return region === "west-africa" ? faq : faq.map((item) => globalAnswers[item.q] ?? item);
+}

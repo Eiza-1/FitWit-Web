@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { RegionSwitch } from "@/components/layout/region-switch";
 import { Mark, Wordmark } from "@/components/ui/logo";
 import { productLinks } from "@/content/navigation";
+import type { Region } from "@/lib/region";
 import { site } from "@/lib/site";
 
 const groups = [
@@ -24,7 +26,7 @@ const groups = [
   },
 ];
 
-export function Footer() {
+export function Footer({ region }: { region: Region }) {
   return (
     <footer className="border-t border-line">
       <div className="shell grid gap-14 py-16 md:grid-cols-[1.4fr_2fr] md:py-24">
@@ -58,6 +60,9 @@ export function Footer() {
       <div className="shell flex flex-col gap-2 border-t border-line py-8 text-sm text-fg-2 sm:flex-row sm:justify-between">
         <p>{site.attribution}</p>
         <p>{site.copyright}</p>
+        <p>
+          <RegionSwitch region={region} />
+        </p>
         <p>
           Synapses X{" "}
           <a

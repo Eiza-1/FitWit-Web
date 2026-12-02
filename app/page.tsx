@@ -1,3 +1,4 @@
+import { getRegion } from "@/lib/region";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Hero } from "@/components/sections/hero";
@@ -11,20 +12,21 @@ import { ProgressSection } from "@/components/sections/progress";
 import { ShowcaseSection } from "@/components/sections/showcase-section";
 import { VisionSection } from "@/components/sections/vision";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const region = await getRegion();
   return (
     <>
-      <Hero />
+      <Hero region={region} />
       <Philosophy />
-      <Pillars />
-      <ShowcaseSection />
-      <NutritionSection />
+      <Pillars region={region} />
+      <ShowcaseSection region={region} />
+      <NutritionSection region={region} />
       <VisionSection />
       <ProgressSection />
       <OfflineSection />
       <PrivacySection />
       <PlatformsSection />
-      <FaqSection />
+      <FaqSection region={region} />
       <FinalCta />
     </>
   );

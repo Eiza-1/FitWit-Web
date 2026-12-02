@@ -2,8 +2,9 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { capabilities } from "@/content/capabilities";
 import { credits } from "@/content/credits";
-import { faq } from "@/content/faq";
-import { meals } from "@/content/meals";
+import { faq, faqFor } from "@/content/faq";
+import { globalMeals, mealsFor, westAfricanMeals } from "@/content/meals";
+import { regional } from "@/content/regional";
 import { productLinks, sitemapPaths } from "@/content/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { jointAngle, nextRep, squatPose } from "@/lib/pose";
@@ -69,7 +70,7 @@ describe("pose geometry", () => {
 
 describe("image credits", () => {
   it("credits every meal photo exactly once", () => {
-    for (const meal of meals) {
+    for (const meal of [...westAfricanMeals, ...globalMeals]) {
       expect(
         credits.filter((credit) => credit.subject === meal.name),
         meal.name,
@@ -84,5 +85,51 @@ describe("image credits", () => {
       "Moi moi",
     ]);
     for (const credit of theirs) expect(credit.source).toBe("https://kikifoodies.com");
+  });
+});
+
+describe("regional content", () => {
+  const nigerian = /nigeria|african|africa|jollof|suya|egusi|moi moi|tuwo/i;
+
+  it("keeps the West African dishes exactly as they were", () => {
+    expect(mealsFor("west-africa").map((meal) => meal.name)).toEqual([
+      "Jollof rice",
+      "Suya",
+      "Tuwo shinkafa",
+      "Egusi soup",
+      "Moi moi",
+      "Grilled chicken",
+      "Rice and beans",
+    ]);
+  });
+  it("gives Global its own seven dishes", () => {
+    expect(mealsFor("global").map((meal) => meal.id)).toEqual([
+      "salmon-rice-bowl",
+      "chicken-salad",
+      "grain-bowl",
+      "mac-and-cheese",
+      "breakfast-burrito",
+      "avocado-toast",
+      "yoghurt-granola",
+    ]);
+  });
+  it("never mentions Nigeria or Africa in the Global version", () => {
+    const text = JSON.stringify([globalMeals, regional.global, faqFor("global")]);
+    expect(text).not.toMatch(nigerian);
+  });
+  it("answers eleven distinct questions in both regions", () => {
+    for (const region of ["west-africa", "global"] as const) {
+      const questions = faqFor(region).map((item) => item.q);
+      expect(new Set(questions).size).toBe(11);
+    }
+    expect(faqFor("west-africa")).toEqual(faq);
+  });
+  it("credits the hero video and every Global photo from a free library", () => {
+    const allowed = /^https:\/\/(unsplash\.com|www\.pexels\.com)\//;
+    for (const subject of [...globalMeals.map((meal) => meal.name), "Hero video"]) {
+      const credit = credits.find((item) => item.subject === subject);
+      expect(credit?.source, subject).toMatch(allowed);
+      expect(["Unsplash License", "Pexels License"]).toContain(credit?.licence);
+    }
   });
 });

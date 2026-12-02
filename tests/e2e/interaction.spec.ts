@@ -90,7 +90,10 @@ test("showcase tabs respond to click and arrow keys", async ({ page }) => {
   await expect(page.getByText("Concept preview with sample data.")).toBeVisible();
 });
 
-test("meal demo waits for confirmation", async ({ page }) => {
+test("meal demo waits for confirmation", async ({ page, context }) => {
+  await context.addCookies([
+    { name: "fw-region", value: "west-africa", url: "http://localhost:3200" },
+  ]);
   await page.goto("/");
   await page.getByRole("button", { name: "Suya" }).click();
   await page.getByRole("button", { name: "More" }).click();

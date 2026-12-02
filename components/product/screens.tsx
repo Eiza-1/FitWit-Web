@@ -1,6 +1,6 @@
 import { Check, ScanLine } from "lucide-react";
 import Image from "next/image";
-import jollof from "@/public/images/food/jollof-rice.jpg";
+import type { RegionalCopy } from "@/content/regional";
 import { sampleVolume } from "@/content/samples";
 
 function Screen({ title, children }: { title: string; children: React.ReactNode }) {
@@ -97,24 +97,19 @@ export function WorkoutScreen() {
   );
 }
 
-export function NutritionScreen() {
+export function NutritionScreen({ meal }: { meal: RegionalCopy["screen"] }) {
   return (
     <Screen title="Is this right?">
       <div className="relative mt-4 aspect-square overflow-hidden">
-        <Image src={jollof} alt="" fill sizes="270px" className="object-cover" />
+        <Image src={meal.image} alt="" fill sizes="270px" className="object-cover" />
         <span className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-ink px-2.5 py-1.5 font-medium">
           <ScanLine className="size-3.5" />
           Suggestion
         </span>
       </div>
-      <p className="mt-5 text-lg font-semibold tracking-tight">Jollof rice</p>
+      <p className="mt-5 text-lg font-semibold tracking-tight">{meal.name}</p>
       <div className="mt-3">
-        <Rows
-          rows={[
-            ["Portion", "1 plate"],
-            ["With", "Plantain, chicken"],
-          ]}
-        />
+        <Rows rows={meal.rows} />
       </div>
       <div className="mt-auto grid grid-cols-2 gap-2 text-center text-sm font-semibold">
         <p className="rounded-full py-3 ring-1 ring-control">Change</p>

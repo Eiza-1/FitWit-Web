@@ -3,9 +3,9 @@
 import { Check, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { meals } from "@/content/meals";
+import type { Meal } from "@/content/meals";
 
-export function MealDemo() {
+export function MealDemo({ meals }: { meals: Meal[] }) {
   const [index, setIndex] = useState(0);
   const [portions, setPortions] = useState(1);
   const [corrected, setCorrected] = useState(false);
