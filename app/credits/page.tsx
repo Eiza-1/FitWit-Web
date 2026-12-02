@@ -20,21 +20,29 @@ export default function CreditsPage() {
       <ul className="mt-14 divide-y divide-line border-y border-line">
         {credits.map((credit) => (
           <li key={credit.subject} className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-3">
-            <a
-              href={credit.source}
-              rel="noopener noreferrer"
-              className="font-semibold underline underline-offset-4"
-            >
-              {credit.subject}
-            </a>
+            {credit.source ? (
+              <a
+                href={credit.source}
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-4"
+              >
+                {credit.subject}
+              </a>
+            ) : (
+              <span className="font-semibold">{credit.subject}</span>
+            )}
             <span className="text-fg-2">{credit.author}</span>
-            <a
-              href={credit.licenceUrl}
-              rel="license noopener noreferrer"
-              className="text-fg-2 underline underline-offset-4"
-            >
-              {credit.licence}
-            </a>
+            {credit.licenceUrl ? (
+              <a
+                href={credit.licenceUrl}
+                rel="license noopener noreferrer"
+                className="text-fg-2 underline underline-offset-4"
+              >
+                {credit.licence}
+              </a>
+            ) : (
+              <span className="text-fg-2">{credit.licence}</span>
+            )}
           </li>
         ))}
       </ul>

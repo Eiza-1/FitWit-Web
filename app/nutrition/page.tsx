@@ -8,7 +8,7 @@ import { WaitlistLink } from "@/components/ui/waitlist-link";
 import { roadmap } from "@/content/capabilities";
 import { meals } from "@/content/meals";
 import { pageMetadata } from "@/lib/metadata";
-import suya from "@/public/images/food/suya.jpg";
+import jollof from "@/public/images/food/jollof-rice.jpg";
 
 export const metadata = pageMetadata({
   title: "Nutrition",
@@ -42,8 +42,8 @@ export default function NutritionPage() {
           </>
         }
         lede="Good nutrition tracking begins with the food on your plate, not a database of somebody else's."
-        image={suya}
-        alt="Spiced suya skewers grilling over coals"
+        image={jollof}
+        alt="Jollof rice heaped beside fried beef on a dark plate"
       >
         <WaitlistLink location="nutrition">Get Early Access</WaitlistLink>
       </PageHero>
@@ -95,6 +95,7 @@ export default function NutritionPage() {
                   src={meal.image}
                   alt={meal.alt}
                   sizes="(min-width: 64rem) 25vw, 50vw"
+                  position={meal.position}
                   className={index % 3 === 0 ? "aspect-[4/5]" : "aspect-square"}
                 />
                 <h3 className="mt-3 font-semibold">{meal.name}</h3>

@@ -1,7 +1,9 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { capabilities } from "@/content/capabilities";
+import { credits } from "@/content/credits";
 import { faq } from "@/content/faq";
+import { meals } from "@/content/meals";
 import { productLinks, sitemapPaths } from "@/content/navigation";
 import { pageMetadata } from "@/lib/metadata";
 import { jointAngle, nextRep, squatPose } from "@/lib/pose";
@@ -62,5 +64,25 @@ describe("pose geometry", () => {
     expect(run([0, 0.5, 1, 0.5, 0])).toBe(1);
     expect(run([0, 0.4, 0])).toBe(0);
     expect(run([0, 1, 0.4, 1, 0])).toBe(1);
+  });
+});
+
+describe("image credits", () => {
+  it("credits every meal photo exactly once", () => {
+    for (const meal of meals) {
+      expect(
+        credits.filter((credit) => credit.subject === meal.name),
+        meal.name,
+      ).toHaveLength(1);
+    }
+  });
+  it("credits Kikifoodies for egusi, jollof and moi moi, linked to their site", () => {
+    const theirs = credits.filter((credit) => credit.author === "Kikifoodies");
+    expect(theirs.map((credit) => credit.subject).sort()).toEqual([
+      "Egusi soup",
+      "Jollof rice",
+      "Moi moi",
+    ]);
+    for (const credit of theirs) expect(credit.source).toBe("https://kikifoodies.com");
   });
 });

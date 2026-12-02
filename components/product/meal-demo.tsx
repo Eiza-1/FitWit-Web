@@ -32,6 +32,7 @@ export function MealDemo() {
             fill
             sizes="(min-width: 64rem) 58vw, 100vw"
             className="object-cover"
+            style={{ objectPosition: meal.position }}
           />
         </div>
         <div className="flex flex-col justify-between gap-10 bg-fg p-6 text-ink sm:p-10">

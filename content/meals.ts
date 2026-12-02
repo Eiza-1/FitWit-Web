@@ -15,16 +15,18 @@ export type Meal = {
   alternative: string;
   alt: string;
   image: StaticImageData;
+  /** CSS object-position, for photos whose subject sits off centre. */
+  position?: string;
 };
 
 export const meals: Meal[] = [
   {
     id: "jollof-rice",
     name: "Jollof rice",
-    note: "Plantain, chicken and salad on the same plate.",
+    note: "The meat on the side changes the count.",
     portion: "plate",
     alternative: "Fried rice",
-    alt: "A plate of jollof rice with fried plantain, chicken, tomato and cucumber",
+    alt: "Jollof rice heaped beside fried beef on a dark plate",
     image: jollof,
   },
   {
@@ -33,7 +35,7 @@ export const meals: Meal[] = [
     note: "Counted by the stick, not by the hundred grams.",
     portion: "stick",
     alternative: "Grilled chicken",
-    alt: "Spiced suya skewers grilling over coals",
+    alt: "Suya skewers with red onion and tomato, beside a pepper dip",
     image: suya,
   },
   {
@@ -42,7 +44,7 @@ export const meals: Meal[] = [
     note: "Served with a soup that changes everything.",
     portion: "wrap",
     alternative: "Pounded yam",
-    alt: "Tuwo shinkafa served with leafy green soup",
+    alt: "Balls of tuwo shinkafa topped with herbs, beside a bowl of soup",
     image: tuwo,
   },
   {
@@ -51,7 +53,7 @@ export const meals: Meal[] = [
     note: "One soup, a hundred household recipes.",
     portion: "bowl",
     alternative: "Ogbono soup",
-    alt: "A bowl of egusi soup beside a ball of white swallow",
+    alt: "A pan of egusi soup with leafy greens and assorted meat",
     image: egusi,
   },
   {
@@ -60,7 +62,7 @@ export const meals: Meal[] = [
     note: "What is folded inside matters.",
     portion: "wrap",
     alternative: "Bean cake",
-    alt: "A slice of steamed moi moi on a white plate",
+    alt: "Moi moi baked in small white pots, one opened to show a boiled egg",
     image: moiMoi,
   },
   {
@@ -69,16 +71,17 @@ export const meals: Meal[] = [
     note: "Skin on or off is worth asking.",
     portion: "piece",
     alternative: "Grilled turkey",
-    alt: "Charred grilled chicken pieces",
+    alt: "Charred grilled chicken thighs with lemon wedges and parsley",
     image: chicken,
   },
   {
     id: "rice-and-beans",
     name: "Rice and beans",
-    note: "With stew, with an egg, the way you make it.",
+    note: "Beans beside the rice or stirred through it.",
     portion: "plate",
     alternative: "Jollof rice",
-    alt: "Rice and beans topped with red stew and a boiled egg",
+    alt: "White rice beside a bean stew in a bowl, from above",
     image: beans,
+    position: "30% 50%",
   },
 ];

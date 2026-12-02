@@ -7,7 +7,7 @@ import type { Status } from "@/content/capabilities";
 import back from "@/public/images/barbell-back.jpg";
 import floor from "@/public/images/barbell-floor.jpg";
 import focus from "@/public/images/focus.jpg";
-import suya from "@/public/images/food/suya.jpg";
+import jollof from "@/public/images/food/jollof-rice.jpg";
 import studio from "@/public/images/studio.jpg";
 
 type Pillar = {
@@ -40,9 +40,9 @@ const pillars: Pillar[] = [
     copy: "Understand what you eat with intelligent nutrition tracking designed around real meals.",
     href: "/nutrition",
     status: "in-development",
-    snippet: ["Suya, 4 sticks", "Confirm?"],
-    image: suya,
-    alt: "Suya skewers grilling over coals",
+    snippet: ["Jollof rice, 1 plate", "Confirm?"],
+    image: jollof,
+    alt: "Jollof rice heaped beside fried beef on a dark plate",
     span: "md:col-span-5",
     shape: "aspect-[4/3] md:aspect-auto md:h-[36rem]",
   },
