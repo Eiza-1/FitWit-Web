@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Pageviews } from "@/components/layout/pageviews";
 import { JsonLd } from "@/components/ui/json-ld";
-import { getRegion } from "@/lib/region";
+import { getRegion } from "@/lib/get-region";
 import { isIndexable, site, siteUrl } from "@/lib/site";
 import { siteGraph } from "@/lib/structured-data";
 import "./globals.css";

@@ -1,5 +1,6 @@
 import { regional } from "@/content/regional";
-import { getRegion, type Region } from "@/lib/region";
+import { getRegion } from "@/lib/get-region";
+import type { Region } from "@/lib/region";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Photo } from "@/components/ui/photo";
 import { pageMetadata } from "@/lib/metadata";

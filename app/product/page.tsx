@@ -1,4 +1,4 @@
-import { getRegion } from "@/lib/region";
+import { getRegion } from "@/lib/get-region";
 import { localiseCapabilities } from "@/content/regional";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";

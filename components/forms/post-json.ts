@@ -1,7 +1,11 @@
 export type PostResult =
-  { kind: "response"; status: number; body: Record<string, unknown> } | { kind: "network" };
+  | { kind: "response"; status: number; body: Record<string, unknown> }
+  | { kind: "network" }
+  | { kind: "portfolio" };
 
 export async function postJson(url: string, data: unknown): Promise<PostResult> {
+  // The GitHub Pages portfolio copy has no server, so forms show a note instead of sending.
+  if (process.env.NEXT_PUBLIC_PORTFOLIO === "true") return { kind: "portfolio" };
   try {
     const response = await fetch(url, {
       method: "POST",

@@ -1,4 +1,4 @@
-import { getRegion } from "@/lib/region";
+import { getRegion } from "@/lib/get-region";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Hero } from "@/components/sections/hero";

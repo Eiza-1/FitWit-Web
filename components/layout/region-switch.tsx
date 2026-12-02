@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { Region } from "@/lib/region";
+import { switchHref, type Region } from "@/lib/region";
 
 const labels: Record<Region, string> = { "west-africa": "West Africa", global: "Global" };
 
@@ -10,7 +10,7 @@ export function RegionSwitch({ region }: { region: Region }) {
   const other: Region = region === "global" ? "west-africa" : "global";
   return (
     <a
-      href={`/api/region?to=${other}&next=${encodeURIComponent(pathname)}`}
+      href={switchHref(region, pathname, process.env.NEXT_PUBLIC_PORTFOLIO_ROOT)}
       aria-label={`Region: ${labels[region]}. Switch to ${labels[other]}`}
       className="underline underline-offset-4 transition-colors hover:text-fg"
     >

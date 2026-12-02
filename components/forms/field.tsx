@@ -43,6 +43,14 @@ export function describe(id: string, error?: string) {
   };
 }
 
+export function PortfolioNotice() {
+  return (
+    <Notice tone="info" title="This is a portfolio copy of the FitWit site.">
+      Nothing was sent. The forms work on the live site.
+    </Notice>
+  );
+}
+
 export function Notice({
   tone,
   title,

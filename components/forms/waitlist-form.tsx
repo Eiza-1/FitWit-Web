@@ -12,11 +12,22 @@ import {
   type WaitlistFormValues,
   type WaitlistInput,
 } from "@/lib/validation/waitlist";
-import { controlStyles, describe, Field, FieldError, Honeypot, Notice } from "./field";
+import {
+  controlStyles,
+  describe,
+  Field,
+  FieldError,
+  Honeypot,
+  Notice,
+  PortfolioNotice,
+} from "./field";
 import { postJson, serverFieldErrors } from "./post-json";
 
 type Outcome =
-  | { state: "idle" | "duplicate" | "network" | "rate-limited" | "unavailable" | "invalid" }
+  | {
+      state:
+        "idle" | "duplicate" | "network" | "rate-limited" | "unavailable" | "invalid" | "portfolio";
+    }
   | { state: "success"; confirmationSent: boolean };
 
 const fieldNames = ["email", "firstName", "platform", "country", "consent"] as const;
@@ -50,6 +61,7 @@ export function WaitlistForm({ source, referral }: { source?: string; referral?:
   const submit = async (values: WaitlistInput) => {
     setOutcome({ state: "idle" });
     const result = await postJson("/api/waitlist", { ...values, source, referral });
+    if (result.kind === "portfolio") return setOutcome({ state: "portfolio" });
     if (result.kind === "network") return setOutcome({ state: "network" });
 
     const { status, body } = result;
@@ -190,6 +202,7 @@ export function WaitlistForm({ source, referral }: { source?: string; referral?:
       </div>
       <Honeypot {...register("website")} />
 
+      {outcome.state === "portfolio" && <PortfolioNotice />}
       {outcome.state === "duplicate" && (
         <Notice tone="info" title="That address is already on the list.">
           Nothing more to do. We&apos;ll write to you about early access.

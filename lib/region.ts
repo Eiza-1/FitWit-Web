@@ -1,5 +1,3 @@
-import { cookies, headers } from "next/headers";
-
 export type Region = "west-africa" | "global";
 
 export const REGION_COOKIE = "fw-region";
@@ -41,8 +39,19 @@ export function safeNext(next: string | null): string {
   return url.origin === base ? url.pathname + url.search + url.hash : "/";
 }
 
-/** A choice the visitor made wins; otherwise the country Vercel detected. */
-export async function getRegion(): Promise<Region> {
-  const chosen = parseRegion((await cookies()).get(REGION_COOKIE)?.value);
-  return chosen ?? regionForCountry((await headers()).get("x-vercel-ip-country"));
+/** The portfolio copy on GitHub Pages is built once per region, with no visitor to detect. */
+export function portfolioRegion(): Region | null {
+  return parseRegion(process.env.PORTFOLIO_REGION);
+}
+
+/**
+ * Where the footer switch goes. The live site sets a cookie through /api/region; the static
+ * portfolio copy has no server, so it links to the same page in the other region's copy.
+ */
+export function switchHref(region: Region, pathname: string, portfolioRoot?: string): string {
+  const other: Region = region === "global" ? "west-africa" : "global";
+  if (!portfolioRoot) return `/api/region?to=${other}&next=${encodeURIComponent(pathname)}`;
+  return other === "west-africa"
+    ? `${portfolioRoot}/west-africa${pathname}`
+    : `${portfolioRoot}${pathname}`;
 }

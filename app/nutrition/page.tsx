@@ -8,7 +8,7 @@ import { WaitlistLink } from "@/components/ui/waitlist-link";
 import { roadmap } from "@/content/capabilities";
 import { mealsFor } from "@/content/meals";
 import { localiseCapabilities, regional } from "@/content/regional";
-import { getRegion } from "@/lib/region";
+import { getRegion } from "@/lib/get-region";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({

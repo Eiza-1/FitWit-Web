@@ -6,10 +6,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { buttonStyles } from "@/components/ui/button";
 import { contactSchema, type ContactInput } from "@/lib/validation/contact";
-import { controlStyles, describe, Field, Honeypot, Notice } from "./field";
+import { controlStyles, describe, Field, Honeypot, Notice, PortfolioNotice } from "./field";
 import { postJson, serverFieldErrors } from "./post-json";
 
-type State = "idle" | "sent" | "invalid" | "network" | "rate-limited" | "unavailable";
+type State = "idle" | "sent" | "invalid" | "network" | "rate-limited" | "unavailable" | "portfolio";
 
 const fieldNames = ["name", "email", "topic", "message"] as const;
 
@@ -29,6 +29,7 @@ export function ContactForm() {
   const submit = async (values: ContactInput) => {
     setState("idle");
     const result = await postJson("/api/contact", values);
+    if (result.kind === "portfolio") return setState("portfolio");
     if (result.kind === "network") return setState("network");
     if (result.status === 200 && result.body.status === "sent") return setState("sent");
     if (result.status === 429) return setState("rate-limited");
@@ -103,6 +104,7 @@ export function ContactForm() {
       </Field>
       <Honeypot {...register("website")} />
 
+      {state === "portfolio" && <PortfolioNotice />}
       {state === "invalid" && (
         <Notice tone="error" title="Your message was not sent.">
           Check the details above and try again.
