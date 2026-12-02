@@ -150,3 +150,15 @@ for (const width of [320, 360, 414, 768, 1024, 1280, 1920, 2560]) {
     }
   });
 }
+
+test("a late webfont never re-lays out the page", async ({ page }) => {
+  await page.goto("/");
+  // Next adds a "Fallback" face built from local Arial; it never downloads, so only webfonts count.
+  const displays = await page.evaluate(() =>
+    [...document.fonts]
+      .filter((font) => !font.family.endsWith(" Fallback"))
+      .map((font) => font.display),
+  );
+  expect(displays.length).toBeGreaterThan(0);
+  expect(displays.every((display) => display === "optional")).toBe(true);
+});

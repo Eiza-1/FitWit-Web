@@ -12,7 +12,8 @@ const mona = localFont({
   src: "./fonts/mona-sans.woff2",
   variable: "--font-mona",
   weight: "400 800",
-  display: "swap",
+  // A late font would re-lay out the whole page, so that visit keeps the size-matched Arial fallback.
+  display: "optional",
   declarations: [{ prop: "font-stretch", value: "100% 118%" }],
 });
 
