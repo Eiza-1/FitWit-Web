@@ -125,11 +125,18 @@ describe("regional content", () => {
     expect(faqFor("west-africa")).toEqual(faq);
   });
   it("credits the hero video and every Global photo from a free library", () => {
-    const allowed = /^https:\/\/(unsplash\.com|www\.pexels\.com)\//;
-    for (const subject of [...globalMeals.map((meal) => meal.name), "Hero video"]) {
+    const allowed = /^https:\/\/(unsplash\.com|www\.pexels\.com|pixabay\.com)\//;
+    const videos = [
+      "Hero video: deadlift",
+      "Hero video: boxer at the ropes",
+      "Hero video: wrapping hands",
+    ];
+    for (const subject of [...globalMeals.map((meal) => meal.name), ...videos]) {
       const credit = credits.find((item) => item.subject === subject);
       expect(credit?.source, subject).toMatch(allowed);
-      expect(["Unsplash License", "Pexels License"]).toContain(credit?.licence);
+      expect(["Unsplash License", "Pexels License", "Pixabay Content License"]).toContain(
+        credit?.licence,
+      );
     }
   });
 });

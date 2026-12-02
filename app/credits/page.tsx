@@ -14,7 +14,7 @@ export default function CreditsPage() {
       <h1 className="headline">Image credits.</h1>
       <p className="lede mt-6">
         Photographs have been cropped and resized. Athletic photographs were converted to black and
-        white and retouched to remove third-party logos. The hero video was shortened, resized and
+        white and retouched to remove third-party logos. The hero videos were shortened, resized and
         converted to black and white. The people shown have no connection with FitWit and do not
         endorse it.
       </p>

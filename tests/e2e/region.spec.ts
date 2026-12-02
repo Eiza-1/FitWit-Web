@@ -70,7 +70,7 @@ test("Global plays a muted looping video behind the hero, and it can be paused",
   await expect(video).toHaveAttribute("loop", "");
   await expect
     .poll(() => video.evaluate((node: HTMLVideoElement) => node.currentSrc))
-    .toMatch(/\/videos\/hero\.(webm|mp4)$/);
+    .toMatch(/\/videos\/[a-z-]+\.(webm|mp4)$/);
   await page.getByRole("button", { name: "Pause background video" }).click();
   await expect(video).toHaveJSProperty("paused", true);
   await expect(page.getByRole("button", { name: "Play background video" })).toBeVisible();
@@ -95,3 +95,19 @@ test("West Africa keeps the pull-up photo and no video", async ({ page, context 
   await expect(page.locator("main video")).toHaveCount(0);
   await expect(page.getByRole("img", { name: /pulls up to a bar/ })).toBeVisible();
 });
+
+for (const [random, clip] of [
+  [0, "deadlift"],
+  [0.5, "boxer-ropes"],
+  [0.9999, "hand-wraps"],
+] as const) {
+  test(`Global can open on the ${clip} clip`, async ({ page }) => {
+    await page.addInitScript((value) => {
+      Math.random = () => value;
+    }, random);
+    await page.goto("/");
+    await expect
+      .poll(() => page.locator("main video").evaluate((node: HTMLVideoElement) => node.currentSrc))
+      .toMatch(new RegExp(`/videos/${clip}\\.(webm|mp4)$`));
+  });
+}

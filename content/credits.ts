@@ -73,11 +73,25 @@ export const credits: Credit[] = [
     author: "Dan Counsell",
   },
   {
-    subject: "Hero video",
+    subject: "Hero video: deadlift",
     author: "Kakhraman Nazarov",
     source: "https://www.pexels.com/video/young-man-lifting-bar-in-deadlift-9778003/",
     licence: "Pexels License",
     licenceUrl: "https://www.pexels.com/license/",
+  },
+  {
+    subject: "Hero video: boxer at the ropes",
+    author: "Nourdinaska",
+    source: "https://pixabay.com/videos/id-203718/",
+    licence: "Pixabay Content License",
+    licenceUrl: "https://pixabay.com/service/license-summary/",
+  },
+  {
+    subject: "Hero video: wrapping hands",
+    author: "Nourdinaska",
+    source: "https://pixabay.com/videos/id-203720/",
+    licence: "Pixabay Content License",
+    licenceUrl: "https://pixabay.com/service/license-summary/",
   },
   {
     subject: "Pull-up",

@@ -3,47 +3,39 @@
 import { Pause, Play } from "lucide-react";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
-
-type Connection = { saveData?: boolean; effectiveType?: string };
-
-const slowConnections = new Set(["slow-2g", "2g", "3g"]);
-
-function videoAllowed() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const connection = (navigator as Navigator & { connection?: Connection }).connection;
-  if (connection?.saveData) return false;
-  return !slowConnections.has(connection?.effectiveType ?? "");
-}
+import { pickClip, videoAllowed, type Connection, type HeroClip } from "@/lib/hero-video";
 
 /**
- * The poster is the hero's main image, so it paints first. The video is only added after the
- * page has loaded, and never for reduced motion, data saver or a slow connection.
+ * The poster is the hero's main image, so it paints first. After the page has loaded, one clip is
+ * picked at random for this visit, unless videoAllowed says to keep the still frame.
  */
 export function HeroVideo({
   poster,
   alt,
-  sources,
+  clips,
   className,
   mediaClassName,
 }: {
   poster: StaticImageData;
   alt: string;
-  sources: { webm: string; mp4: string };
+  clips: readonly HeroClip[];
   className: string;
   mediaClassName: string;
 }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [enabled, setEnabled] = useState(false);
+  const [clip, setClip] = useState<HeroClip | null>(null);
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
 
   useEffect(() => {
-    if (!videoAllowed()) return;
-    const start = () => setEnabled(true);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const connection = (navigator as Navigator & { connection?: Connection }).connection;
+    if (!videoAllowed(reducedMotion, connection)) return;
+    const start = () => setClip(pickClip(clips, Math.random()));
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => window.removeEventListener("load", start);
-  }, []);
+  }, [clips]);
 
   // Driven by the visitor's intent, not node.paused: before autoplay starts the video reports
   // paused, and a quick click on "Pause" would otherwise start it.
@@ -71,7 +63,7 @@ export function HeroVideo({
           sizes="(min-width: 64rem) 56vw, 100vw"
           className={`hero-photo ${mediaClassName}`}
         />
-        {enabled && (
+        {clip && (
           <video
             ref={video}
             muted
@@ -83,15 +75,16 @@ export function HeroVideo({
             onCanPlay={() => setVisible(true)}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            className={`absolute inset-0 size-full transition-opacity duration-700 ${mediaClassName} ${visible ? "opacity-100" : "opacity-0"}`}
+            style={{ objectPosition: clip.position }}
+            className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${visible ? "opacity-100" : "opacity-0"}`}
           >
-            <source src={sources.webm} type="video/webm" />
-            <source src={sources.mp4} type="video/mp4" />
+            <source src={clip.webm} type="video/webm" />
+            <source src={clip.mp4} type="video/mp4" />
           </video>
         )}
         <div className="absolute inset-0 bg-linear-to-t from-ink from-30% via-ink/80 via-58% to-transparent to-85% lg:hidden" />
       </div>
-      {enabled && (
+      {clip && (
         <button
           type="button"
           onClick={toggle}

@@ -2,12 +2,13 @@ import Image from "next/image";
 import { HeroVideo } from "@/components/sections/hero-video";
 import { ButtonLink } from "@/components/ui/button";
 import { WaitlistLink } from "@/components/ui/waitlist-link";
+import { heroClips } from "@/lib/hero-video";
 import type { Region } from "@/lib/region";
 import deadlift from "@/public/images/hero-global.jpg";
 import pullUp from "@/public/images/pull-up.jpg";
 
 // Files in public/ are not prefixed by Next, so the GitHub Pages copy passes its base path.
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const clips = heroClips(process.env.NEXT_PUBLIC_BASE_PATH ?? "");
 
 export function Hero({ region }: { region: Region }) {
   return (
@@ -16,7 +17,7 @@ export function Hero({ region }: { region: Region }) {
         <HeroVideo
           poster={deadlift}
           alt="An athlete deadlifting a loaded barbell in a dim gym"
-          sources={{ webm: `${basePath}/videos/hero.webm`, mp4: `${basePath}/videos/hero.mp4` }}
+          clips={clips}
           className="slant-left absolute inset-0 -z-10 overflow-hidden bg-surface lg:left-[46%]"
           mediaClassName="origin-top object-cover object-[35%_50%]"
         />
