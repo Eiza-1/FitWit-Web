@@ -14,9 +14,9 @@ const unsplash = {
 const kikifoodies = {
   author: "Kikifoodies",
   source: "https://kikifoodies.com",
-  licence: "Used with permission",
+  licence: "All rights reserved",
 };
-const supplied = { author: "Supplied to FitWit", licence: "Used with permission" };
+const supplied = { author: "Supplied to FitWit", licence: "All rights reserved" };
 
 // Photographs are cropped. Athletic photographs are also black and white and retouched.
 export const credits: Credit[] = [
