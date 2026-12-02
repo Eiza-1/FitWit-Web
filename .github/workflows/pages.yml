@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    # Copies of this repo, such as the client's, skip the preview instead of failing.
+    if: github.repository == 'Eiza-1/FitWit-Web'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
