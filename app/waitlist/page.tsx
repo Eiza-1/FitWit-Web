@@ -1,4 +1,5 @@
 import { WaitlistForm } from "@/components/forms/waitlist-form";
+import { isPreview, PreviewWaitlist } from "@/components/preview/preview-waitlist";
 import { Photo } from "@/components/ui/photo";
 import { pageMetadata } from "@/lib/metadata";
 import deadlift from "@/public/images/deadlift-dark.jpg";
@@ -15,6 +16,7 @@ const single = (value: string | string[] | undefined) =>
   typeof value === "string" ? value : undefined;
 
 export default async function WaitlistPage({ searchParams }: { searchParams: SearchParams }) {
+  if (isPreview) return <PreviewWaitlist />;
   const params = await searchParams;
   return (
     <section className="lg:grid lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.1fr_1fr]">

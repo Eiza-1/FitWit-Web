@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Set only by scripts/portfolio-export.mjs, which builds the GitHub Pages copy. Vercel sets neither.
-const portfolio = process.env.NEXT_PUBLIC_PORTFOLIO === "true";
+// Set only by scripts/preview-export.mjs, which builds the GitHub Pages copy. Vercel sets neither.
+const preview = process.env.NEXT_PUBLIC_PREVIEW === "true";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
 
 const nextConfig: NextConfig = {
@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 75],
     // GitHub Pages serves files only, so images ship at their original size.
-    unoptimized: portfolio,
+    unoptimized: preview,
     deviceSizes: [480, 640, 828, 1080, 1440, 1920, 2400],
   },
   turbopack: {

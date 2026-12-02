@@ -73,9 +73,9 @@ The site is ready for Vercel with default Next.js settings and needs no extra co
 
 Client IP addresses come from `x-real-ip`, which Vercel sets itself. On another host, confirm the proxy overwrites that header or rate limits can be evaded.
 
-## Portfolio copy
+## Preview copy
 
-A static copy of the site is published to GitHub Pages at https://eiza-1.github.io/FitWit-Web/ on every push to `main`, by `.github/workflows/pages.yml`. `scripts/portfolio-export.mjs` builds it once per region (Global at the root, West Africa under `/west-africa`), saves every page and checks that all links resolve. Forms show a note instead of sending, and the copy is hidden from search engines. It doesn't affect the Vercel deployment.
+A static preview of the site is published to GitHub Pages at https://eiza-1.github.io/FitWit-Web/ on every push to `main`, by `.github/workflows/pages.yml`, for reviewing changes before they reach the live site. `scripts/preview-export.mjs` builds it once per region (Global at the root, West Africa under `/west-africa`), saves every page and checks that all links resolve. The waitlist page points visitors to the live site, forms show a note instead of sending, and the copy is hidden from search engines. Preview behaviour only switches on when the workflow sets `NEXT_PUBLIC_PREVIEW`, so the Vercel deployment is unaffected.
 
 ## Content rules
 

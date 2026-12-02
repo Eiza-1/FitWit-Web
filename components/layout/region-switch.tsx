@@ -10,7 +10,7 @@ export function RegionSwitch({ region }: { region: Region }) {
   const other: Region = region === "global" ? "west-africa" : "global";
   return (
     <a
-      href={switchHref(region, pathname, process.env.NEXT_PUBLIC_PORTFOLIO_ROOT)}
+      href={switchHref(region, pathname, process.env.NEXT_PUBLIC_PREVIEW_ROOT)}
       aria-label={`Region: ${labels[region]}. Switch to ${labels[other]}`}
       className="underline underline-offset-4 transition-colors hover:text-fg"
     >

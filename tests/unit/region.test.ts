@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { postJson } from "@/components/forms/post-json";
 import { GET } from "@/app/api/region/route";
-import { parseRegion, portfolioRegion, regionForCountry, safeNext, switchHref } from "@/lib/region";
+import { parseRegion, previewRegion, regionForCountry, safeNext, switchHref } from "@/lib/region";
 
 describe("regionForCountry", () => {
   it.each(["NG", "ng", "GH", "SN", "CM"])("maps %s to West Africa", (code) => {
@@ -49,29 +49,29 @@ describe("switchHref", () => {
   it("goes through the region route on the live site", () => {
     expect(switchHref("global", "/about")).toBe("/api/region?to=west-africa&next=%2Fabout");
   });
-  it("links between the two portfolio copies, keeping the page", () => {
+  it("links between the two preview copies, keeping the page", () => {
     expect(switchHref("global", "/about", "/FitWit-Web")).toBe("/FitWit-Web/west-africa/about");
     expect(switchHref("west-africa", "/about", "/FitWit-Web")).toBe("/FitWit-Web/about");
     expect(switchHref("west-africa", "/", "/FitWit-Web")).toBe("/FitWit-Web/");
   });
 });
 
-describe("portfolio builds", () => {
+describe("preview builds", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
   it("use the region the build was made for", () => {
-    vi.stubEnv("PORTFOLIO_REGION", "west-africa");
-    expect(portfolioRegion()).toBe("west-africa");
-    vi.stubEnv("PORTFOLIO_REGION", "");
-    expect(portfolioRegion()).toBeNull();
+    vi.stubEnv("PREVIEW_REGION", "west-africa");
+    expect(previewRegion()).toBe("west-africa");
+    vi.stubEnv("PREVIEW_REGION", "");
+    expect(previewRegion()).toBeNull();
   });
   it("never send form data", async () => {
     const fetch = vi.fn();
     vi.stubGlobal("fetch", fetch);
-    vi.stubEnv("NEXT_PUBLIC_PORTFOLIO", "true");
-    expect(await postJson("/api/waitlist", { email: "a@b.co" })).toEqual({ kind: "portfolio" });
+    vi.stubEnv("NEXT_PUBLIC_PREVIEW", "true");
+    expect(await postJson("/api/waitlist", { email: "a@b.co" })).toEqual({ kind: "preview" });
     expect(fetch).not.toHaveBeenCalled();
   });
 });

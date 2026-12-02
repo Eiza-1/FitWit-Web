@@ -1,4 +1,4 @@
-// Builds the static portfolio copy of the site for GitHub Pages, in out/.
+// Builds the static preview copy of the site for GitHub Pages, in out/.
 // The live site needs a server; this renders every page once per region with a fixed region,
 // saves the HTML and copies the assets, then checks that every local link resolves to a file.
 import { spawn, spawnSync } from "node:child_process";
@@ -14,8 +14,9 @@ import {
 } from "node:fs";
 import { dirname, extname, join } from "node:path";
 
-const ROOT = process.env.PORTFOLIO_ROOT_PATH || "/FitWit-Web";
-const ORIGIN = process.env.PORTFOLIO_ORIGIN || "https://eiza-1.github.io";
+const ROOT = process.env.PREVIEW_ROOT_PATH || "/FitWit-Web";
+const ORIGIN = process.env.PREVIEW_ORIGIN || "https://eiza-1.github.io";
+const LIVE = (process.env.NEXT_PUBLIC_LIVE_URL || "").replace(/\/+$/, "");
 const PORT = 3300;
 const OUT = "out";
 const windows = process.platform === "win32";
@@ -44,9 +45,9 @@ const variants = [
 
 const env = (base) => ({
   ...process.env,
-  NEXT_PUBLIC_PORTFOLIO: "true",
+  NEXT_PUBLIC_PREVIEW: "true",
   NEXT_PUBLIC_BASE_PATH: base,
-  NEXT_PUBLIC_PORTFOLIO_ROOT: ROOT,
+  NEXT_PUBLIC_PREVIEW_ROOT: ROOT,
   NEXT_PUBLIC_SITE_URL: ORIGIN + base,
   SITE_INDEXABLE: "",
   SUPABASE_URL: "",
@@ -92,7 +93,7 @@ async function exportVariant({ region, sub }) {
   run("npx", ["next", "build"], { env: env(base) });
 
   const server = spawn("npx", ["next", "start", "-p", String(PORT)], {
-    env: { ...env(base), PORTFOLIO_REGION: region },
+    env: { ...env(base), PREVIEW_REGION: region },
     shell: windows,
     detached: !windows,
     stdio: "ignore",
@@ -141,9 +142,28 @@ function verify() {
   if (missing.size) throw new Error(`Broken references:\n${[...missing].join("\n")}`);
 }
 
+if (!LIVE)
+  throw new Error(
+    "Set NEXT_PUBLIC_LIVE_URL to the live site, for example https://fitwit-web.vercel.app",
+  );
+
+// Every waitlist button leads to /waitlist, which in the preview must send people to the live site.
+function verifyWaitlist() {
+  for (const { sub } of variants) {
+    const html = readFileSync(join(OUT, sub, "waitlist", "index.html"), "utf8");
+    if (
+      !html.includes(`href="${LIVE}/waitlist"`) ||
+      html.includes('aria-label="Join the waitlist"')
+    ) {
+      throw new Error(`The ${sub || "global"} waitlist page does not point to ${LIVE}/waitlist`);
+    }
+  }
+}
+
 rmSync(OUT, { recursive: true, force: true });
 for (const variant of variants) await exportVariant(variant);
 // Without this, GitHub Pages runs Jekyll, which drops folders starting with "_" such as _next.
 writeFileSync(join(OUT, ".nojekyll"), "");
 verify();
-console.log(`\nPortfolio copy ready in ${OUT}/`);
+verifyWaitlist();
+console.log(`\nPreview copy ready in ${OUT}/`);

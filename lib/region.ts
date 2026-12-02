@@ -39,19 +39,19 @@ export function safeNext(next: string | null): string {
   return url.origin === base ? url.pathname + url.search + url.hash : "/";
 }
 
-/** The portfolio copy on GitHub Pages is built once per region, with no visitor to detect. */
-export function portfolioRegion(): Region | null {
-  return parseRegion(process.env.PORTFOLIO_REGION);
+/** The preview copy on GitHub Pages is built once per region, with no visitor to detect. */
+export function previewRegion(): Region | null {
+  return parseRegion(process.env.PREVIEW_REGION);
 }
 
 /**
  * Where the footer switch goes. The live site sets a cookie through /api/region; the static
- * portfolio copy has no server, so it links to the same page in the other region's copy.
+ * preview copy has no server, so it links to the same page in the other region's copy.
  */
-export function switchHref(region: Region, pathname: string, portfolioRoot?: string): string {
+export function switchHref(region: Region, pathname: string, previewRoot?: string): string {
   const other: Region = region === "global" ? "west-africa" : "global";
-  if (!portfolioRoot) return `/api/region?to=${other}&next=${encodeURIComponent(pathname)}`;
+  if (!previewRoot) return `/api/region?to=${other}&next=${encodeURIComponent(pathname)}`;
   return other === "west-africa"
-    ? `${portfolioRoot}/west-africa${pathname}`
-    : `${portfolioRoot}${pathname}`;
+    ? `${previewRoot}/west-africa${pathname}`
+    : `${previewRoot}${pathname}`;
 }

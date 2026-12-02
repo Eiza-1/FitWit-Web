@@ -19,14 +19,14 @@ import {
   FieldError,
   Honeypot,
   Notice,
-  PortfolioNotice,
+  PreviewNotice,
 } from "./field";
 import { postJson, serverFieldErrors } from "./post-json";
 
 type Outcome =
   | {
       state:
-        "idle" | "duplicate" | "network" | "rate-limited" | "unavailable" | "invalid" | "portfolio";
+        "idle" | "duplicate" | "network" | "rate-limited" | "unavailable" | "invalid" | "preview";
     }
   | { state: "success"; confirmationSent: boolean };
 
@@ -61,7 +61,7 @@ export function WaitlistForm({ source, referral }: { source?: string; referral?:
   const submit = async (values: WaitlistInput) => {
     setOutcome({ state: "idle" });
     const result = await postJson("/api/waitlist", { ...values, source, referral });
-    if (result.kind === "portfolio") return setOutcome({ state: "portfolio" });
+    if (result.kind === "preview") return setOutcome({ state: "preview" });
     if (result.kind === "network") return setOutcome({ state: "network" });
 
     const { status, body } = result;
@@ -202,7 +202,7 @@ export function WaitlistForm({ source, referral }: { source?: string; referral?:
       </div>
       <Honeypot {...register("website")} />
 
-      {outcome.state === "portfolio" && <PortfolioNotice />}
+      {outcome.state === "preview" && <PreviewNotice />}
       {outcome.state === "duplicate" && (
         <Notice tone="info" title="That address is already on the list.">
           Nothing more to do. We&apos;ll write to you about early access.

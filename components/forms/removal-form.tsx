@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { buttonStyles } from "@/components/ui/button";
-import { Notice, PortfolioNotice } from "./field";
+import { Notice, PreviewNotice } from "./field";
 import { postJson } from "./post-json";
 
-type State = "idle" | "working" | "removed" | "not_found" | "invalid" | "failed" | "portfolio";
+type State = "idle" | "working" | "removed" | "not_found" | "invalid" | "failed" | "preview";
 
 export function RemovalForm({ token }: { token: string }) {
   const [state, setState] = useState<State>("idle");
@@ -13,7 +13,7 @@ export function RemovalForm({ token }: { token: string }) {
   const remove = async () => {
     setState("working");
     const result = await postJson("/api/waitlist/remove", { token });
-    if (result.kind === "portfolio") return setState("portfolio");
+    if (result.kind === "preview") return setState("preview");
     if (result.kind === "network") return setState("failed");
     if (result.status === 200 && result.body.status === "removed") return setState("removed");
     if (result.status === 404) return setState("not_found");
@@ -36,7 +36,7 @@ export function RemovalForm({ token }: { token: string }) {
   }
   return (
     <div className="space-y-6">
-      {state === "portfolio" && <PortfolioNotice />}
+      {state === "preview" && <PreviewNotice />}
       {state === "invalid" && (
         <Notice tone="error" title="This link isn't valid.">
           Open the link from your confirmation email again, making sure all of it was copied.
